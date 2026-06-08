@@ -9,13 +9,16 @@ const stages = ["Low Fidelity", "Mid Fidelity", "High Fidelity"];
 ---
 
 <section class="about" id="about">
+  <div class="about__arch about__arch--white">
+    <img src="/decor/arch-white.png" alt=""/>
+  </div>
   <div class="about__inner">
     <!-- Decorative arches sit BEHIND the content; the text overlaps them -->
     <div class="about__decor" aria-hidden="true">
       <img class="about__arch about__arch--purple" src="/decor/arch-purple.png" alt="" />
-      <!-- <img class="about__arch about__arch--white" src="/decor/arch-white.png" alt="" /> -->
     </div>
-
+    
+    
     <div class="about__content">
       <hr class="rule" />
 
@@ -105,7 +108,7 @@ const stages = ["Low Fidelity", "Mid Fidelity", "High Fidelity"];
       <h3 class="t-section accent about__h">Proficiencies</h3>
       <div class="prof-grid">
         {proficiencies.map((p) => (
-          <div class="prof">
+          <div class="prof" data-egg={p.egg}>
             <img class="prof__icon" src={p.icon} alt={`${p.name} icon`} width="28" height="28" loading="lazy" />
             <span class="t-body-lg prof__name">{p.name}</span>
             <span class="prof__dots">
@@ -140,8 +143,10 @@ const stages = ["Low Fidelity", "Mid Fidelity", "High Fidelity"];
 
   /* Arches behind everything */
   .about__decor { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  .about__arch { position: absolute; height: auto; max-width: none; }
+  .about__arch { position: absolute;}
   .about__arch--purple { top: 370px; right: -3%; width: 60%; height: 750px; }
+  /* Arch White (Figma node 2050:535) — normal orientation, opposite the purple arch */
+  .about__arch--white {bottom: -10%; width: 50%; left: 50px; height: 700px; }
 
   .rule { border: 0; border-top: 1px solid var(--color-purple-grey); opacity: 0.5; margin: 0 0 1.5rem; }
   .ink { color: var(--color-fg); }
@@ -212,6 +217,148 @@ const stages = ["Low Fidelity", "Mid Fidelity", "High Fidelity"];
   .prof__dots { display: flex; gap: 5px; }
   .pdot { width: 9px; height: 9px; border-radius: 9999px; border: 1.5px solid var(--color-accent); }
   .pdot--on { background: var(--color-accent); }
+
+  /* ─────────────────────────────────────────────────────────────
+     Skill-card easter eggs — each card mimics its app's signature
+     trick on hover. Keyed off [data-egg] (see proficiencies in
+     site.ts). Pure CSS; everything is disabled under reduced-motion.
+     ───────────────────────────────────────────────────────────── */
+  .prof[data-egg] { position: relative; overflow: hidden; }
+  .prof[data-egg] > * { position: relative; z-index: 2; }
+  .prof[data-egg]::before,
+  .prof[data-egg]::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  /* Figma — a multiplayer cursor + name tag flies in */
+  .prof[data-egg="figma"]::before {
+    right: 16px; bottom: 12px; width: 16px; height: 16px; z-index: 3;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 2.5 19 11l-6.5 1.2L9.5 18.5z' fill='%237B2FFF' stroke='white' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+    transform: translate(10px, 10px) scale(0.5);
+    transition: opacity 0.18s ease, transform 0.3s cubic-bezier(0.34, 1.5, 0.6, 1);
+  }
+  .prof[data-egg="figma"]::after {
+    content: "Hannah"; right: 2px; bottom: 0; z-index: 3;
+    font-size: 9px; font-weight: 600; line-height: 1; color: #fff;
+    background: var(--color-accent); padding: 3px 5px; border-radius: 5px 5px 5px 1px;
+    transform: translate(8px, 8px); transition: opacity 0.2s ease 0.05s, transform 0.3s cubic-bezier(0.34, 1.5, 0.6, 1) 0.05s;
+  }
+  .prof[data-egg="figma"]:hover::before,
+  .prof[data-egg="figma"]:hover::after { opacity: 1; transform: translate(0, 0) scale(1); }
+
+  /* Framer — a physics spring bounce */
+  .prof[data-egg="framer"] { transition: transform 0.5s cubic-bezier(0.34, 1.8, 0.5, 1); }
+  .prof[data-egg="framer"]:hover { transform: translateY(-4px) scale(1.03); }
+
+  /* Blender — the icon tumbles in 3D (the default-cube spin) */
+  .prof[data-egg="blender"] { perspective: 320px; }
+  .prof[data-egg="blender"] .prof__icon { transition: transform 0.7s cubic-bezier(0.5, 0, 0.2, 1); transform-style: preserve-3d; }
+  .prof[data-egg="blender"]:hover .prof__icon { transform: rotateY(360deg) rotateX(18deg); }
+
+  /* After Effects — a keyframe timeline + travelling playhead */
+  .prof[data-egg="aftereffects"]::before {
+    left: 0; right: 0; bottom: 0; height: 4px; z-index: 3;
+    background:
+      radial-gradient(circle, #c8a2ff 1.5px, transparent 2px) 8px center / 22px 4px repeat-x,
+      color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+  .prof[data-egg="aftereffects"]::after {
+    left: 0; bottom: -1px; width: 2px; height: 6px; z-index: 3;
+    background: var(--color-accent); opacity: 0;
+  }
+  .prof[data-egg="aftereffects"]:hover::before { opacity: 1; }
+  .prof[data-egg="aftereffects"]:hover::after { opacity: 1; animation: ae-scrub 1.6s linear infinite; }
+  @keyframes ae-scrub { from { left: 4px; } to { left: calc(100% - 6px); } }
+
+  /* Photoshop — marching-ants selection marquee */
+  .prof[data-egg="photoshop"]::after {
+    inset: 5px; z-index: 3; border-radius: 8px;
+    background:
+      linear-gradient(90deg, #31a8ff 50%, transparent 0) repeat-x,
+      linear-gradient(90deg, #31a8ff 50%, transparent 0) repeat-x,
+      linear-gradient(0deg, #31a8ff 50%, transparent 0) repeat-y,
+      linear-gradient(0deg, #31a8ff 50%, transparent 0) repeat-y;
+    background-size: 10px 1.5px, 10px 1.5px, 1.5px 10px, 1.5px 10px;
+    background-position: 0 0, 0 100%, 0 0, 100% 0;
+  }
+  .prof[data-egg="photoshop"]:hover::after { opacity: 1; animation: ps-ants 0.6s linear infinite; }
+  @keyframes ps-ants {
+    to { background-position: 10px 0, -10px 100%, 0 -10px, 100% 10px; }
+  }
+
+  /* Illustrator — vector anchor points snap onto the corners */
+  .prof[data-egg="illustrator"]::after {
+    inset: 6px; z-index: 3; border: 1px solid color-mix(in srgb, #ff9a00 60%, transparent);
+    background:
+      linear-gradient(#fff, #fff) top left / 6px 6px no-repeat,
+      linear-gradient(#fff, #fff) top right / 6px 6px no-repeat,
+      linear-gradient(#fff, #fff) bottom left / 6px 6px no-repeat,
+      linear-gradient(#fff, #fff) bottom right / 6px 6px no-repeat;
+    box-shadow:
+      inset 0 0 0 1px transparent;
+    transform: scale(0.96); transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .prof[data-egg="illustrator"]::before {
+    inset: 6px; z-index: 4;
+    background:
+      linear-gradient(#ff9a00, #ff9a00) top left / 6px 1px no-repeat,
+      linear-gradient(#ff9a00, #ff9a00) top left / 1px 6px no-repeat,
+      linear-gradient(#ff9a00, #ff9a00) top right / 6px 1px no-repeat,
+      linear-gradient(#ff9a00, #ff9a00) bottom left / 6px 1px no-repeat,
+      linear-gradient(#ff9a00, #ff9a00) bottom right / 6px 1px no-repeat;
+  }
+  .prof[data-egg="illustrator"]:hover::after { opacity: 1; transform: scale(1); }
+  .prof[data-egg="illustrator"]:hover::before { opacity: 1; }
+
+  /* Procreate — a brush stroke wipes across the card */
+  .prof[data-egg="procreate"]::after {
+    inset: 0; z-index: 1;
+    background: linear-gradient(120deg, transparent 35%, color-mix(in srgb, #ff6f61 35%, transparent) 45%, color-mix(in srgb, #ffb347 35%, transparent) 55%, transparent 65%);
+    background-size: 250% 100%;
+    background-position: 130% 0;
+    opacity: 1; /* the stroke itself carries the reveal */
+    transition: background-position 0.6s ease;
+  }
+  .prof[data-egg="procreate"]:hover::after { background-position: -30% 0; }
+
+  /* InDesign — baseline grid + column guides fade in */
+  .prof[data-egg="indesign"]::after {
+    inset: 0; z-index: 1;
+    background:
+      repeating-linear-gradient(0deg, color-mix(in srgb, #ff2d78 22%, transparent) 0 1px, transparent 1px 11px),
+      repeating-linear-gradient(90deg, color-mix(in srgb, #ff2d78 16%, transparent) 0 1px, transparent 1px 33%);
+  }
+  .prof[data-egg="indesign"]:hover::after { opacity: 1; }
+
+  /* Canva — a magic shimmer sweep + a sparkle pop */
+  .prof[data-egg="canva"]::before {
+    inset: 0; z-index: 1;
+    background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, #00c4cc 40%, transparent) 45%, color-mix(in srgb, #7d2ae8 40%, transparent) 55%, transparent 70%);
+    background-size: 250% 100%; background-position: 130% 0;
+    opacity: 1; transition: background-position 0.7s ease;
+  }
+  .prof[data-egg="canva"]:hover::before { background-position: -30% 0; }
+  .prof[data-egg="canva"]::after {
+    right: 14px; top: 10px; width: 12px; height: 12px; z-index: 3;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c1 6 5 10 12 12-7 2-11 6-12 12-1-6-5-10-12-12 7-2 11-6 12-12z' fill='%237d2ae8'/%3E%3C/svg%3E") no-repeat center / contain;
+    transform: scale(0.2) rotate(-40deg);
+    transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.6, 0.6, 1);
+  }
+  .prof[data-egg="canva"]:hover::after { opacity: 1; transform: scale(1) rotate(0deg); }
+
+  /* Respect users who'd rather not have motion — show nothing animated */
+  @media (prefers-reduced-motion: reduce) {
+    .prof[data-egg]::before,
+    .prof[data-egg]::after { display: none; }
+    .prof[data-egg="framer"],
+    .prof[data-egg="blender"] .prof__icon { transition: none; }
+    .prof[data-egg="framer"]:hover { transform: none; }
+    .prof[data-egg="blender"]:hover .prof__icon { transform: none; }
+  }
 
   .about__cta { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-top: 4rem; }
 

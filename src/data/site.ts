@@ -128,14 +128,16 @@ export const experience: Experience[] = [
 
 // level out of 5. Icons map to PortfolioAssets/App Icons copied into /public/proficiency.
 // Icon→tool mapping is a best guess — swap the `icon` numbers if any are off.
+// `egg` keys a CSS-only hover easter egg in About.astro that mimics each app's
+// signature behaviour (e.g. Figma multiplayer cursor, Blender 3D tumble).
 export const proficiencies = [
-  { name: "Figma", icon: "/proficiency/1.png", level: 5 },
-  { name: "Illustrator", icon: "/proficiency/4.png", level: 4 },
-  { name: "Photoshop", icon: "/proficiency/7.png", level: 3 },
-  { name: "InDesign", icon: "/proficiency/2.png", level: 4 },
-  { name: "AfterEffects", icon: "/proficiency/5.png", level: 3 },
-  { name: "Procreate", icon: "/proficiency/8.png", level: 4 },
-  { name: "Framer", icon: "/proficiency/3.png", level: 3 },
-  { name: "Canva", icon: "/proficiency/6.png", level: 5 },
-  { name: "Blender", icon: "/proficiency/9.png", level: 2 },
+  { name: "Figma", icon: "/proficiency/1.png", level: 5, egg: "figma" },
+  { name: "Illustrator", icon: "/proficiency/4.png", level: 4, egg: "illustrator" },
+  { name: "Photoshop", icon: "/proficiency/7.png", level: 3, egg: "photoshop" },
+  { name: "InDesign", icon: "/proficiency/2.png", level: 4, egg: "indesign" },
+  { name: "AfterEffects", icon: "/proficiency/5.png", level: 3, egg: "aftereffects" },
+  { name: "Procreate", icon: "/proficiency/8.png", level: 4, egg: "procreate" },
+  { name: "Framer", icon: "/proficiency/3.png", level: 3, egg: "framer" },
+  { name: "Canva", icon: "/proficiency/6.png", level: 5, egg: "canva" },
+  { name: "Blender", icon: "/proficiency/9.png", level: 2, egg: "blender" },
 ];
