@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.git
+.gitignore
+*.zip
+PortfolioAssets
+stylesheet.png
+npm-debug.log*
+.DS_Store

@@ -1,0 +1,168 @@
+---
+import Base from "../../layouts/Base.astro";
+import Tag from "../../components/Tag.astro";
+import CaseCard from "../../components/CaseCard.astro";
+import { caseStudies } from "../../data/caseStudies.ts";
+
+export function getStaticPaths() {
+  return caseStudies.map((cs) => ({
+    params: { slug: cs.slug },
+    props: { cs },
+  }));
+}
+
+const { cs } = Astro.props;
+---
+
+<Base title={`${cs.title} — Hannah Chetty`} description={cs.lead}>
+  <a class="close" href="/#portfolio" aria-label="Back to portfolio">
+    <span class="close__x" aria-hidden="true">+</span>
+  </a>
+
+  <header class="cs-hero" style={`background:${cs.heroBg}`}>
+    <img class="cs-hero__img" src={cs.heroImage} alt={`${cs.title} preview`} style={`object-fit:${cs.heroFit}`} />
+  </header>
+
+  <article class="cs">
+    <div class="cs__tags">
+      {cs.tags.map((t) => <Tag variant={t.variant}>{t.label}</Tag>)}
+    </div>
+
+    <h1 class="t-section cs__title">{cs.title}</h1>
+    <hr class="cs__rule" />
+    <p class="t-body cs__lead">{cs.lead}</p>
+
+    <!-- Meta -->
+    <div class="cs__meta">
+      {[
+        { label: "Client", value: cs.meta.client },
+        { label: "Role", value: cs.meta.role },
+        { label: "Timeline", value: cs.meta.timeline },
+      ].map((m) => (
+        <div class="metacard">
+          <span class="t-body-lg metacard__label">{m.label}</span>
+          <span class="metacard__line"></span>
+          <span class="t-subheading metacard__value">{m.value}</span>
+        </div>
+      ))}
+    </div>
+
+    <!-- Problem -->
+    <section class="cs__block">
+      <h2 class="t-subheading accent">The Problem</h2>
+      <div class="cs__prose">{cs.problem.map((p) => <p class="t-body">{p}</p>)}</div>
+    </section>
+
+    <!-- Approach -->
+    <section class="cs__block">
+      <h2 class="t-subheading accent">The Approach</h2>
+      <div class="cs__prose">{cs.approach.map((p) => <p class="t-body">{p}</p>)}</div>
+    </section>
+
+    <!-- Progress -->
+    <section class="cs__block">
+      <h2 class="t-subheading accent">Progress</h2>
+      <p class="t-body cs__caption">{cs.progressCaption}</p>
+      <div class="cs__grid">
+        {cs.progress.map((card) => <CaseCard card={card} />)}
+      </div>
+    </section>
+
+    <!-- Outcome -->
+    <section class="cs__block">
+      <h2 class="t-subheading accent">Outcome</h2>
+      <p class="t-body cs__caption">{cs.outcomeCaption}</p>
+      <hr class="cs__rule" />
+      <div class="cs__grid">
+        {cs.outcome.map((card) => <CaseCard card={card} />)}
+      </div>
+    </section>
+
+    <div class="cs__back">
+      <a class="t-tag cs__back-link" href="/#portfolio">← Back to all work</a>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .close {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.5rem;
+    z-index: 60;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 9999px;
+    background: var(--color-off-white);
+    border: 1px solid var(--color-off-black);
+    color: var(--color-off-black);
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .close:hover { background: var(--color-off-black); color: var(--color-off-white); }
+  .close__x { font-size: 2rem; line-height: 1; transform: rotate(45deg); font-weight: 300; }
+
+  .cs-hero {
+    height: clamp(320px, 45vw, 500px);
+    border-bottom: 1px solid var(--color-off-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 2rem;
+  }
+  .cs-hero__img { max-width: 100%; max-height: 100%; display: block; }
+
+  .cs {
+    max-width: 1240px;
+    margin-inline: auto;
+    padding: 2.5rem 2.5rem 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .cs__tags { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .cs__title { color: var(--color-fg); }
+  .cs__rule { width: 100%; border: 0; border-top: 1px solid var(--color-off-black); opacity: 0.5; margin: 0; }
+  .cs__lead { max-width: 1000px; line-height: 1.5; }
+  .accent { color: var(--color-accent); }
+
+  /* Meta cards */
+  .cs__meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 1.5rem 0 1rem; }
+  .metacard {
+    background: var(--color-off-white);
+    border: 1px solid var(--color-off-black);
+    border-radius: 10px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+  .metacard__label { color: var(--color-fg); }
+  .metacard__line { width: 300px; max-width: 80%; border-top: 1px solid var(--color-purple-grey); opacity: 0.6; }
+  .metacard__value { color: var(--color-accent); text-align: center; }
+
+  /* Content blocks */
+  .cs__block { display: flex; flex-direction: column; gap: 1rem; margin-top: 2.5rem; }
+  .cs__prose { display: flex; flex-direction: column; gap: 1rem; max-width: 1000px; }
+  .cs__prose p { line-height: 1.6; }
+  .cs__caption { color: var(--color-fg); }
+
+  .cs__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; margin-top: 0.5rem; }
+
+  .cs__back { margin-top: 4rem; }
+  .cs__back-link { color: var(--color-accent); text-decoration: none; text-transform: uppercase; }
+  .cs__back-link:hover { text-decoration: underline; }
+
+  @media (max-width: 860px) {
+    .cs { padding: 2rem 1.25rem 4rem; }
+    .cs__meta { grid-template-columns: 1fr; gap: 1rem; }
+    .metacard { height: 120px; }
+    .cs__grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+</style>

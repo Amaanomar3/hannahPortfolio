@@ -1,0 +1,64 @@
+---
+/**
+ * Tag — from Figma Style Sheet › Tags (height 25, pill).
+ * Color map confirmed from designs:
+ *   education → purple · available → lavender + dot ·
+ *   freelance / part-time / full-time → dark · default → outline
+ */
+interface Props {
+  variant?:
+    | "education"
+    | "freelance"
+    | "part-time"
+    | "full-time"
+    | "available"
+    | "default";
+  class?: string;
+}
+
+const { variant = "default", class: className = "" } = Astro.props;
+const showDot = variant === "available";
+const cls = ["tag", `tag--${variant}`, "t-tag", className].filter(Boolean).join(" ");
+---
+
+<span class={cls}>
+  {showDot && <span class="tag__dot" aria-hidden="true"></span>}
+  <slot />
+</span>
+
+<style>
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 25px;
+    padding-inline: 0.75rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .tag--education { background-color: var(--color-electric-purple); color: var(--color-off-white); }
+  .tag--freelance,
+  .tag--part-time,
+  .tag--full-time { background-color: var(--color-off-black); color: var(--color-off-white); }
+
+  .tag--default {
+    background-color: var(--color-off-white);
+    color: var(--color-off-black);
+    border-color: var(--color-purple-grey);
+  }
+
+  .tag--available {
+    background-color: var(--color-lavender);
+    color: var(--color-electric-purple);
+  }
+  .tag__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: var(--color-electric-purple);
+  }
+</style>

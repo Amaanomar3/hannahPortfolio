@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import Tag from "../components/Tag.astro";
+
+const colors = [
+  { name: "Off Black", hex: "#1C1A24" },
+  { name: "Electric Purple", hex: "#7B2FFF" },
+  { name: "Purple Grey", hex: "#A89BB5" },
+  { name: "Off White", hex: "#F7F5F9" },
+  { name: "Lavender", hex: "#E7DDFB" },
+  { name: "Arch", hex: "#CBBAF3" },
+];
+---
+
+<Base title="Style Guide — Hannah Chetty">
+  <main class="wrap">
+    <p class="t-tag" style="color: var(--color-accent)">DESIGN SYSTEM · LIVING PREVIEW</p>
+    <h1 class="t-heading">Heading 72</h1>
+    <h2 class="t-section">Section heading 48</h2>
+    <h3 class="t-subheading">Subheading 28</h3>
+
+    <section>
+      <h2 class="t-section">Type</h2>
+      <p class="t-body-lg">Body Large 18 — Outfit Bold.</p>
+      <p class="t-body">Body Regular 16 — Outfit Regular. The quick brown fox jumps over the lazy dog.</p>
+      <p><a class="t-link" href="#">Link 12 — Outfit ExtraLight</a></p>
+    </section>
+
+    <section>
+      <h2 class="t-section">Colors</h2>
+      <div class="swatches">
+        {colors.map((c) => (
+          <div class="swatch">
+            <div class="swatch__chip" style={`background:${c.hex}`}></div>
+            <p class="t-body">{c.name}</p>
+            <p class="t-link">{c.hex}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2 class="t-section">Buttons</h2>
+      <div class="row">
+        <Button variant="primary">Primary</Button>
+        <Button variant="outline">Default 2</Button>
+        <Button variant="primary" disabled>Disabled</Button>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="t-section">Tags</h2>
+      <div class="row">
+        <Tag variant="education">Education</Tag>
+        <Tag variant="freelance">Freelance</Tag>
+        <Tag variant="part-time">Part-Time</Tag>
+        <Tag variant="full-time">Full-Time</Tag>
+        <Tag variant="default">Default</Tag>
+        <Tag variant="available">Available for work</Tag>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .wrap { max-width: 1100px; margin-inline: auto; padding: 4rem 1.5rem 6rem; display: flex; flex-direction: column; gap: 3rem; }
+  section { display: flex; flex-direction: column; gap: 1rem; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+  .swatch { display: flex; flex-direction: column; gap: 0.25rem; }
+  .swatch__chip { height: 120px; border-radius: 12px; border: 1px solid var(--color-purple-grey); }
+</style>

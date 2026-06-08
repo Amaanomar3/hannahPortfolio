@@ -1,0 +1,84 @@
+/* =============================================================================
+   Personal Portfolio — Design Tokens
+   Source: Figma "Personal Portfolio" › Style Sheet (nrGppwVkijU9tFtxfhfuvu)
+   Canonical styling source. Portable JSON export: ../../design-tokens/tokens.json
+   ============================================================================= */
+
+@import "tailwindcss";
+
+@theme {
+  /* ---- Colors ------------------------------------------------------------ */
+  --color-off-black:       #1C1A24; /* primary text / dark surfaces          */
+  --color-electric-purple: #7B2FFF; /* accent / primary action / heading pop */
+  --color-purple-grey:     #A89BB5; /* muted text / borders                  */
+  --color-off-white:       #F7F5F9; /* light surfaces / cards (Figma #f7f5f9) */
+  --color-cream:           #F5F4F0; /* warm page canvas (Figma #f5f4f0)       */
+  --color-lavender:        #E7DDFB; /* light tint — pills, tags, soft fills  */
+  --color-arch:            #CBBAF3; /* decorative concentric-arch stroke      */
+  --color-surface:         #F7F5F9; /* card surfaces (process, contact form) */
+
+  /* Semantic aliases (use these in markup; remap freely) */
+  --color-bg:     var(--color-cream);
+  --color-fg:     var(--color-off-black);
+  --color-muted:  var(--color-purple-grey);
+  --color-accent: var(--color-electric-purple);
+
+  /* ---- Font families ----------------------------------------------------- */
+  --font-heading: "Lora", Georgia, serif;        /* SemiBold Italic           */
+  --font-body:    "Outfit", system-ui, sans-serif;
+
+  /* ---- Type scale (pt in Figma → px) ------------------------------------- */
+  --text-heading:    72px;  /* Lora SemiBold Italic                          */
+  --text-section:    48px;  /* Lora SemiBold Italic — section heading        */
+  --text-subheading: 28px;  /* Lora SemiBold Italic                          */
+  --text-body-lg:    18px;  /* Outfit Bold                                   */
+  --text-body:       16px;  /* Outfit Regular                               */
+  --text-tag:        14px;  /* Outfit SemiBold — buttons & tags             */
+  --text-link:       12px;  /* Outfit ExtraLight                            */
+
+  /* ---- Font weights (per Figma variable defs) ---------------------------- */
+  --font-weight-extralight: 200;
+  --font-weight-regular:    400;
+  --font-weight-semibold:   600;
+  --font-weight-bold:       700;
+}
+
+/* =============================================================================
+   Base + semantic type classes — Figma line-height 100%, letter-spacing 0
+   ============================================================================= */
+@layer base {
+  :root { color-scheme: light; }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+@layer components {
+  /* Headings — Lora SemiBold Italic, tight leading */
+  .t-heading,
+  .t-section,
+  .t-subheading {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-semibold);
+    font-style: italic;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+  .t-heading    { font-size: var(--text-heading); }
+  .t-section    { font-size: var(--text-section); }
+  .t-subheading { font-size: var(--text-subheading); }
+
+  /* Body / UI — Outfit */
+  .t-body-lg { font-family: var(--font-body); font-size: var(--text-body-lg); font-weight: var(--font-weight-bold); }
+  .t-body    { font-family: var(--font-body); font-size: var(--text-body);    font-weight: var(--font-weight-regular); }
+  .t-tag     { font-family: var(--font-body); font-size: var(--text-tag);     font-weight: var(--font-weight-semibold); }
+  .t-link    { font-family: var(--font-body); font-size: var(--text-link);    font-weight: var(--font-weight-extralight); text-decoration: underline; }
+}

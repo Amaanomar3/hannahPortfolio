@@ -1,0 +1,124 @@
+---
+import Button from "../components/Button.astro";
+import RainbowArch from "../components/RainbowArch.astro";
+import { contact } from "../data/site.ts";
+---
+
+<section class="contact" id="contact">
+  <div class="contact__arch"><RainbowArch /></div>
+  <div class="contact__inner">
+    <!-- Info column -->
+    <div class="contact__info">
+      <h2 class="t-section">
+        <span class="ink">Get in touch</span> <span class="accent">with me.</span>
+      </h2>
+      <hr class="rule" />
+      <p class="t-body contact__lede">
+        Whether you have a project in mind, or a role to fill — my inbox is always open.
+        I'm currently available for full-time and freelance opportunities.
+      </p>
+
+      <dl class="contact__list">
+        <div>
+          <dt class="t-body-lg">Email</dt>
+          <dd><a class="t-subheading contact__email" href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+        </div>
+        <div>
+          <dt class="t-body-lg">Location</dt>
+          <dd class="t-body">{contact.location}</dd>
+        </div>
+        <div>
+          <dt class="t-body-lg">Open to</dt>
+          <dd class="t-body">{contact.openTo.join(" · ")}<br />{contact.arrangement}</dd>
+        </div>
+        <div>
+          <dt class="t-body-lg">Response time</dt>
+          <dd class="t-body">{contact.responseTime}</dd>
+        </div>
+      </dl>
+
+      <hr class="rule" />
+      <div class="contact__actions">
+        <Button variant="outline" href={contact.behance}>Behance</Button>
+        <Button variant="outline" href={contact.cv}>Download CV ↓</Button>
+      </div>
+    </div>
+
+    <!-- Form card -->
+    <form class="form" name="contact" method="POST" action="#">
+      <label class="field">
+        <span class="t-body field__label">Your Name</span>
+        <input class="field__input" type="text" name="name" autocomplete="name" required />
+      </label>
+      <label class="field">
+        <span class="t-body field__label">Email Address</span>
+        <input class="field__input" type="email" name="email" autocomplete="email" required />
+      </label>
+      <label class="field">
+        <span class="t-body field__label">Message</span>
+        <textarea class="field__input field__textarea" name="message" rows="6" required></textarea>
+      </label>
+      <div class="form__submit">
+        <Button variant="outline" type="submit">Send Message</Button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact { position: relative; overflow: hidden; }
+  .contact__inner {
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: 4rem 2.5rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 500px;
+    gap: 3rem;
+    position: relative;
+    z-index: 1;
+  }
+  .contact__arch { position: absolute; right: -6%; width: 50%; height: 700px; z-index: 0; opacity: 0.8; transform: rotate(-180deg)}
+  .ink { color: var(--color-fg); }
+  .accent { color: var(--color-accent); }
+  .rule { border: 0; border-top: 1px solid var(--color-purple-grey); opacity: 0.5; margin: 1.5rem 0; }
+
+  .contact__lede { max-width: 520px; line-height: 1.5; }
+  .contact__list { display: flex; flex-direction: column; gap: 1.25rem; margin: 1.5rem 0; }
+  .contact__list dt { margin-bottom: 0.25rem; }
+  .contact__list dd { line-height: 1.5; }
+  .contact__email { color: var(--color-accent); text-decoration: none; }
+  .contact__email:hover { text-decoration: underline; }
+  .contact__actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .form {
+    background: var(--color-surface);
+    border: 1px solid color-mix(in srgb, var(--color-purple-grey) 45%, transparent);
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    height: fit-content;
+  }
+  .field { display: flex; flex-direction: column; gap: 0.5rem; }
+  .field__label { color: var(--color-fg); }
+  .field__input {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    color: var(--color-fg);
+    background: var(--color-off-white);
+    border: 1px solid var(--color-purple-grey);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .field__input:focus { border-color: var(--color-accent); }
+  .field__textarea { resize: vertical; min-height: 120px; }
+  .form__submit { display: flex; justify-content: flex-end; }
+
+  @media (max-width: 900px) {
+    .contact__inner { grid-template-columns: 1fr; padding: 3rem 1.25rem 4rem; }
+    .contact__arch { display: none; }
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+// Base layout — global <head>, self-hosted fonts, design tokens.
+import "../styles/tokens.css";
+
+// Self-hosted fonts (no Google CDN). Lora used italic for headings; Outfit for body/UI.
+import "@fontsource/lora/600-italic.css";
+import "@fontsource/outfit/200.css";
+import "@fontsource/outfit/400.css";
+import "@fontsource/outfit/600.css";
+import "@fontsource/outfit/700.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Hannah Chetty — Portfolio",
+  description = "Personal portfolio.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

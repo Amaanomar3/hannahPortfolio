@@ -1,0 +1,91 @@
+---
+/**
+ * Button — from Figma Style Sheet › Buttons (175×50, ~radius pill/lg).
+ *
+ * Style-sheet documented appearances: Click (purple), Hover (black),
+ * Default (lavender, faint), Default 2 (outline).
+ * Interpreted as two real variants with live :hover/:active states:
+ *   - primary  : resting purple → hover black → active deep purple
+ *   - outline  : "Default 2" → resting white+border → hover black
+ * `disabled` renders the faint lavender "Default" appearance.
+ *
+ * NOTE: exact fills/radii/padding pending portfolio-page pull (Figma rate-limited).
+ * Lavender tint is derived from the accent via color-mix until confirmed.
+ */
+interface Props {
+  variant?: "primary" | "outline";
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  class?: string;
+}
+
+const {
+  variant = "primary",
+  href,
+  type = "button",
+  disabled = false,
+  class: className = "",
+} = Astro.props;
+
+const Tag = href ? "a" : "button";
+const cls = ["btn", `btn--${variant}`, className].filter(Boolean).join(" ");
+---
+
+<Tag
+  class={cls}
+  href={href}
+  type={href ? undefined : type}
+  aria-disabled={disabled ? "true" : undefined}
+  {...disabled && !href ? { disabled: true } : {}}
+>
+  <span class="t-tag"><slot /></span>
+</Tag>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 175px;
+    height: 50px;
+    padding-inline: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    text-decoration: none;
+  }
+
+  /* primary: purple → hover black → active deep purple */
+  .btn--primary {
+    background-color: var(--color-electric-purple);
+    color: var(--color-off-white);
+  }
+  .btn--primary:hover { background-color: var(--color-off-black); }
+  .btn--primary:active { background-color: color-mix(in srgb, var(--color-electric-purple) 80%, black); }
+
+  /* outline ("Default 2"): white + border → hover black */
+  .btn--outline {
+    background-color: var(--color-off-white);
+    color: var(--color-off-black);
+    border-color: var(--color-purple-grey);
+  }
+  .btn--outline:hover {
+    background-color: var(--color-off-black);
+    color: var(--color-off-white);
+    border-color: var(--color-off-black);
+  }
+
+  /* disabled = faint lavender "Default" state */
+  .btn[aria-disabled="true"],
+  .btn:disabled {
+    background-color: color-mix(in srgb, var(--color-electric-purple) 22%, white);
+    color: color-mix(in srgb, var(--color-electric-purple) 45%, white);
+    border-color: transparent;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+</style>

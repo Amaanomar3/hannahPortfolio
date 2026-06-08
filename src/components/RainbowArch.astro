@@ -1,0 +1,43 @@
+---
+/**
+ * RainbowArch — the portfolio's signature motif: concentric arches
+ * (parallel lines springing from a baseline, curving 180° over the top).
+ * Position/rotate via the parent using the passed `class`.
+ */
+interface Props {
+  class?: string;
+  count?: number;
+}
+const { class: className = "", count = 11 } = Astro.props;
+
+const cx = 450;
+const springY = 470; // y where the legs meet the semicircle
+const base = 1100; // bottom of the legs
+const rStart = 70;
+const gap = 32;
+const stroke = 15;
+
+const arches = Array.from({ length: count }, (_, i) => {
+  const r = rStart + i * gap;
+  return `M ${cx - r} ${base} L ${cx - r} ${springY} A ${r} ${r} 0 0 1 ${cx + r} ${springY} L ${cx + r} ${base}`;
+});
+---
+
+<svg
+  class={`arch ${className}`}
+  viewBox="0 0 900 1100"
+  fill="none"
+  aria-hidden="true"
+  preserveAspectRatio="xMidYMax meet"
+>
+  {arches.map((d) => <path d={d} stroke="var(--color-arch)" stroke-width={stroke} />)}
+</svg>
+
+<style>
+  .arch {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+</style>
