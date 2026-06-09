@@ -8,7 +8,7 @@ import { projects } from "../data/site.ts";
   <div class="portfolio__arch-purple"><RainbowArch /></div>
   
   <div class="portfolio__arch-white">
-    <img src="/decor/arch-white.png" alt="" aria-hidden="true" />  
+    <img src="/decor/pill-white.svg" alt="" aria-hidden="true" />  
   </div>
   <div class="portfolio__inner">
     <h2 class="t-section portfolio__heading">
@@ -38,16 +38,17 @@ import { projects } from "../data/site.ts";
 </section>
 
 <style>
-  .portfolio { position: relative; overflow: hidden; }
+  /* clip horizontal arch overflow, but let the white pill flow vertically into About */
+  .portfolio { position: relative; overflow-x: clip; overflow-y: visible; }
   .portfolio__inner { max-width: 1440px; margin-inline: auto; padding: 4rem 2.5rem 6rem; position: relative; z-index: 1; }
   .portfolio__arch-purple { position: absolute; right: -6%; bottom: -10%; width: 50%; height: 700px; z-index: 0; opacity: 0.8;}
   /* Arch White (Figma node 2029:397) — rotated 180°, opposite the purple arch */
-  .portfolio__arch-white { position: absolute; bottom: 30%; width: 50%; height: 700px;left: -20px; transform: rotate(180deg); z-index: 0; }
+  .portfolio__arch-white { position: absolute; bottom: 30%; width: 50%; height: 700px;left: -300px; transform: rotate(180deg); z-index: 0; }
   .ink { color: var(--color-fg); }
   .accent { color: var(--color-accent); }
   .rule { border: 0; border-top: 1px solid var(--color-purple-grey); opacity: 0.5; margin: 1.5rem 0 2.5rem; }
 
-  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; max-width: 1060px; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; max-width: 1060px; margin-inline: auto; }
   /* third card centered under the first two */
   .cards > .card:nth-child(3) { grid-column: 1 / -1; max-width: 510px; justify-self: center; }
 

@@ -18,6 +18,9 @@ interface Props {
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
   class?: string;
+  target?: string;
+  rel?: string;
+  download?: boolean | string;
 }
 
 const {
@@ -26,16 +29,24 @@ const {
   type = "button",
   disabled = false,
   class: className = "",
+  target,
+  rel,
+  download,
 } = Astro.props;
 
 const Tag = href ? "a" : "button";
 const cls = ["btn", `btn--${variant}`, className].filter(Boolean).join(" ");
+// auto rel for links opening in a new tab
+const relValue = rel ?? (target === "_blank" ? "noopener noreferrer" : undefined);
 ---
 
 <Tag
   class={cls}
   href={href}
   type={href ? undefined : type}
+  target={href ? target : undefined}
+  rel={href ? relValue : undefined}
+  download={href ? download : undefined}
   aria-disabled={disabled ? "true" : undefined}
   {...disabled && !href ? { disabled: true } : {}}
 >

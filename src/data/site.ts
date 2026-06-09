@@ -13,8 +13,8 @@ export const contact = {
   openTo: ["Full-time", "Part-Time", "Freelance"],
   arrangement: "Remote & On Site",
   responseTime: "Usually within 24 hours",
-  cv: "/Hannah-Chetty-CV.pdf", // TODO: drop the real PDF in /public
-  behance: "#", // TODO: real Behance URL
+  cv: "/CV.pdf",
+  behance: "https://www.behance.net/hannahchetty",
 };
 
 type TagVariant = "education" | "freelance" | "part-time" | "full-time";
@@ -100,7 +100,7 @@ export const experience: Experience[] = [
   {
     period: "2022 – 2023",
     title: "PURE. Digital Discipleship",
-    org: "GDC – Greenside Design Centre · Online",
+    org: "Cape Town South Africa",
     description:
       "Worked part-time for a Start-Up company that focused on marketing through social media, as well as Web Design and basic branding.",
     tags: [{ label: "Part-Time", variant: "part-time" }],
@@ -108,7 +108,7 @@ export const experience: Experience[] = [
   {
     period: "2023 – 2024",
     title: "Entrepreleaders",
-    org: "GDC – Greenside Design Centre · Online",
+    org: "Cape Town South Africa",
     description:
       "Worked part-time and studied at a School for Business & Entrepreneurship. I tackled a variety of Design work — from media design & video editing to print design.",
     tags: [
@@ -119,7 +119,7 @@ export const experience: Experience[] = [
   {
     period: "2022 – now",
     title: "Freelancer",
-    org: "GDC – Greenside Design Centre · Online",
+    org: "Cape Town South Africa",
     description:
       "I have been managing a variety of freelance clients consistently for almost 5 years since graduating high school. Including: Web Design, Branding, Social Media, UI/UX.",
     tags: [{ label: "Part-Time", variant: "part-time" }],

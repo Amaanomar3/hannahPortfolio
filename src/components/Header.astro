@@ -10,7 +10,7 @@ import { nav, contact } from "../data/site.ts";
     <nav class="nav">
       {nav.map((i) => <a class="t-body nav__link" href={i.href}>{i.label}</a>)}
     </nav>
-    <Button variant="outline" href={contact.cv} class="site-header__cv">Download My CV</Button>
+    <Button variant="outline" href={contact.cv} target="_blank" download class="site-header__cv">Download My CV</Button>
   </div>
 </header>
 

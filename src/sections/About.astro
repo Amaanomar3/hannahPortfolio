@@ -9,9 +9,9 @@ const stages = ["Low Fidelity", "Mid Fidelity", "High Fidelity"];
 ---
 
 <section class="about" id="about">
-  <div class="about__arch about__arch--white">
-    <img src="/decor/arch-white.png" alt=""/>
-  </div>
+  <!-- <div class="about__arch about__arch--white">
+    <img src="/decor/arch-white.png" alt="" aria-hidden="true"/>
+  </div> -->
   <div class="about__inner">
     <!-- Decorative arches sit BEHIND the content; the text overlaps them -->
     <div class="about__decor" aria-hidden="true">
@@ -29,8 +29,8 @@ const stages = ["Low Fidelity", "Mid Fidelity", "High Fidelity"];
           <span class="accent">Hannah Chetty.</span>
         </h2>
         <div class="about__links">
-          <a class="t-body about__link" href={contact.behance}>Behance</a>
-          <a class="t-body about__link" href={contact.cv}>Download CV</a>
+          <a class="t-body about__link" href={contact.behance} target="_blank" rel="noopener noreferrer">Behance</a>
+          <a class="t-body about__link" href={contact.cv} target="_blank" download>Download CV</a>
         </div>
       </div>
       <hr class="rule" />
@@ -132,7 +132,8 @@ const stages = ["Low Fidelity", "Mid Fidelity", "High Fidelity"];
 </section>
 
 <style>
-  .about { position: relative; }
+  /* z-index keeps About's content above the white pill that overflows up from Portfolio (Portfolio is later in the DOM, so without this its pill would paint over About's text) */
+  .about { position: relative; z-index: 1; }
   .about__inner {
     position: relative;
     max-width: 1240px;
@@ -146,7 +147,7 @@ const stages = ["Low Fidelity", "Mid Fidelity", "High Fidelity"];
   .about__arch { position: absolute;}
   .about__arch--purple { top: 370px; right: -3%; width: 60%; height: 750px; }
   /* Arch White (Figma node 2050:535) — normal orientation, opposite the purple arch */
-  .about__arch--white {bottom: -10%; width: 50%; left: 50px; height: 700px; }
+  .about__arch--white {bottom: 300px; width: 50%; left: 50px; height: 700px; position: absolute; }
 
   .rule { border: 0; border-top: 1px solid var(--color-purple-grey); opacity: 0.5; margin: 0 0 1.5rem; }
   .ink { color: var(--color-fg); }
@@ -197,7 +198,7 @@ const stages = ["Low Fidelity", "Mid Fidelity", "High Fidelity"];
   .entry__period { color: var(--color-fg); padding-top: 0.1rem; }
   .entry__title { display: flex; align-items: center; gap: 0.6rem; }
   .bullet { width: 9px; height: 9px; border-radius: 9999px; background: var(--color-accent); flex: none; }
-  .entry__org { color: var(--color-muted); margin: 0.25rem 0 0.6rem 1.5rem; }
+  .entry__org { color: var(--color-electric-purple); margin: 0.25rem 0 0.6rem 1.5rem; }
   .entry__desc { margin-left: 1.5rem; max-width: 620px; line-height: 1.5; }
   .entry__tags { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
 
